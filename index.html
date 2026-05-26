@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiveStar Garden | L&T Bypass Coimbatore</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES (Highway Dhaba & Garden Theme) --- */
+        :root {
+            --primary-dark: #1b1c1e;
+            /* Charcoal Night */
+            --dhaba-orange: #e65f2b;
+            /* Spicy Clay Oven / Tandoor Orange */
+            --leaf-green: #2e7d32;
+            /* Fresh Garden Green */
+            --warm-bg: #fdfaf4;
+            /* Traditional Clay/Sand White */
+            --card-bg: #ffffff;
+            --text-dark: #2d3142;
+            --text-light: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--warm-bg);
+            color: var(--text-dark);
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand-logo {
+            font-family: 'Bree Serif', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .section-padding {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: var(--dhaba-orange);
+        }
+
+        /* --- BUTTONS --- */
+        .btn-dhaba {
+            display: inline-block;
+            background-color: var(--dhaba-orange);
+            color: var(--text-light);
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 30px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(230, 95, 43, 0.3);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-dhaba:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 95, 43, 0.5);
+            background-color: #cf4f1f;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(27, 28, 30, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-logo {
+            font-size: 1.8rem;
+            color: var(--text-light);
+        }
+
+        .brand-logo span {
+            color: var(--dhaba-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--dhaba-orange);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 85vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
+                url('https://images.unsplash.com/photo-1628102477242-493393b482bc?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        #home h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        #home p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            color: #e0e0e0;
+        }
+
+        .highway-badge {
+            background-color: var(--leaf-green);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- FEATURES / HIGHLIGHTS --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: -60px;
+            padding: 0 8%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--dhaba-orange);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--dhaba-orange);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* --- AMBIANCE / ABOUT --- */
+        #ambiance {
+            background-color: var(--warm-bg);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .ambiance-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .ambiance-text p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .hut-highlight {
+            background-color: #efeae2;
+            padding: 15px 20px;
+            border-left: 4px solid var(--leaf-green);
+            border-radius: 0 8px 8px 0;
+            font-weight: 500;
+        }
+
+        .ambiance-img img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- AUTHENTIC MENU SECTION --- */
+        #menu {
+            background-color: #f5efe6;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid #ddd;
+            padding: 10px 24px;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            border-color: var(--primary-dark);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-img-container {
+            height: 200px;
+            position: relative;
+        }
+
+        .menu-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .veg-tag,
+        .nonveg-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .veg-tag {
+            background-color: #e8f5e9;
+            color: var(--leaf-green);
+            border: 1px solid var(--leaf-green);
+        }
+
+        .nonveg-tag {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #c62828;
+        }
+
+        .menu-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-title-row h3 {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+        }
+
+        .menu-price {
+            color: var(--dhaba-orange);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .menu-details p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* --- REAL GOOGLE REVIEWS FEEDBACK --- */
+        #reviews {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+        }
+
+        #reviews .section-title {
+            color: var(--text-light);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background-color: #26282b;
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 3px solid var(--dhaba-orange);
+        }
+
+        .stars {
+            color: #ffb300;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-style: italic;
+            color: #dbdbdb;
+            margin-bottom: 20px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dhaba-orange);
+        }
+
+        .reviewer-meta {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* --- FOOTER & QUICK DETAILS --- */
+        footer {
+            background-color: #111214;
+            color: #aaa;
+            padding: 60px 8% 30px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-col p {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .footer-col i {
+            color: var(--dhaba-orange);
+            margin-right: 8px;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #222;
+            padding: 10px 18px;
+            border-radius: 4px;
+            color: #fff;
+            margin-top: 10px;
+            font-weight: 500;
+            border: 1px solid #444;
+            transition: var(--transition);
+        }
+
+        .map-btn:hover {
+            background-color: var(--dhaba-orange);
+            border-color: var(--dhaba-orange);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 992px) {
+            .section-padding {
+                padding: 60px 5%;
+            }
+
+            #home h1 {
+                font-size: 3rem;
+            }
+
+            #ambiance {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 65px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 65px);
+                background-color: var(--primary-dark);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                gap: 30px;
+                transition: 0.4s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            #home h1 {
+                font-size: 2.4rem;
+            }
+
+            #home p {
+                font-size: 1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                margin-top: -30px;
+                padding: 0 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HIGHWAY HEADER -->
+    <header>
+        <div class="brand-logo">FiveStar<span>Garden</span></div>
+        <div class="menu-toggle" id="mobile-menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#ambiance">The Setup</a></li>
+            <li><a href="#menu">Dhaba Menu</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Find Us</a></li>
+        </ul>
+    </header>
+
+    <!-- HERO HOME ROAD-TRIP BANNER -->
+    <section id="home">
+        <span class="highway-badge"><i class="fa-solid fa-road"></i> L&T Bypass Roadside Pitstop</span>
+        <h1>Stop. Relax. Eat Fresh.</h1>
+        <p>The perfect open-air highway garden eatery in Coimbatore. Take a break from your road trip journey to enjoy
+            sizzling hot parottas, authentic biryani, and smoky tandoori items inside comforting, cool leaf huts.</p>
+        <a href="#menu" class="btn-dhaba">View Today's Menu</a>
+    </section>
+
+    <!-- INTERACTIVE ROAD STOPS HIGHLIGHTS -->
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fa-solid fa-campground"></i>
+            <h3>Cool Thatched Huts</h3>
+            <p>Traditional open coconut leaf roofs designed to keep the summer heat away completely.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-car"></i>
+            <h3>Massive Parking</h3>
+            <p>Worry-free roadside parking space spacious enough to accommodate over 15+ highway travel cars easily.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-child-reaching"></i>
+            <h3>Kids Recreational Zone</h3>
+            <p>Equipped with slides, swings, and sand play areas to keep children energized and joyful.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-fire-burner"></i>
+            <h3>Fresh & Sizzling</h3>
+            <p>Every non-veg dish, fish fry, and tandoori item is prepared fresh to your order and served steaming hot.
+            </p>
+        </div>
+    </div>
+
+    <!-- THE AMBIANCE STORY -->
+    <section id="ambiance" class="section-padding">
+        <div class="ambiance-text">
+            <h2>Experience True <span>Open-Air Dining</span></h2>
+            <p>Forget standard cramped concrete dining rooms. Located right on the bustling L&T Bypass, FiveStar Garden
+                brings you a refreshing village-style setup with modern execution.</p>
+            <p class="hut-highlight"><i class="fa-solid fa-circle-check"></i> Private Dining Huts: Built organically
+                using real coconut fronds, each hut fits 6 to 9 family members comfortably for clean, peaceful
+                conversations.</p>
+            <p>Alongside neat outdoor seating layouts, we offer impeccably maintained wash areas and restroom units
+                specifically catering to cross-state road trip families.</p>
+        </div>
+        <div class="ambiance-img">
+            <!-- Authentic look placeholder representing traditional casual outdoor setups -->
+            <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&fit=crop&w=600&q=80"
+                alt="Casual Outdoor Dining Setup">
+        </div>
+    </section>
+
+    <!-- REAL DHABA MULTI-CUISINE MENU -->
+    <section id="menu" class="section-padding">
+        <h2 class="section-title">Highway <span>Specialties</span></h2>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active">Popular Non-Veg</button>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Dish 1 -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80"
+                        alt="Biryani">
+                    <span class="nonveg-tag">Non-Veg</span>
+                </div>
+                <div class="menu-details">
+                    <div class="menu-title-row">
+                        <h3>Signature Seeraga Samba Biryani</h3>
+                        <span class="menu-price">₹240</span>
+                    </div>
+                    <p>Fragrant local traditional rice slow-cooked with tender marinated meat pieces and rustic freshly
+                        crushed whole bypass spices.</p>
+                </div>
+            </div>
+            <!-- Dish 2 -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=400&q=80"
+                        alt="Parotta">
+                    <span class="veg-tag">Veg / Non-Veg Side</span>
+                </div>
+                <div class="menu-details">
+                    <div class="menu-title-row">
+                        <h3>Malabar Parotta (Flaky Multi-layered)</h3>
+                        <span class="menu-price">₹25</span>
+                    </div>
+                    <p>Crisp, golden-browned hand-beaten flaky flatbread served hot straight off the iron tawa grill
+                        platter.</p>
+                </div>
+            </div>
+            <!-- Dish 3 -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=400&q=80"
+                        alt="Fish Fry">
+                    <span class="nonveg-tag">Fresh Catch</span>
+                </div>
+                <div class="menu-details">
+                    <div class="menu-title-row">
+                        <h3>Tawa Tandoori Fish Fry</h3>
+                        <span class="menu-price">Varies</span>
+                    </div>
+                    <p>Freshly sourced local catch coated in a thick, hot house-masala blend and shallow fried live to
+                        crispy-skinned perfection.</p>
+                </div>
+            </div>
+            <!-- Dish 4 -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=400&q=80"
+                        alt="Chicken Kebab">
+                    <span class="nonveg-tag">Tandoor Special</span>
+                </div>
+                <div class="menu-details">
+                    <div class="menu-title-row">
+                        <h3>Charcoal Spicy Chicken Kebabs</h3>
+                        <span class="menu-price">₹220</span>
+                    </div>
+                    <p>Juicy, boneless chicken cubes skewered over open live charcoal grills, lightly brushed with pure
+                        ghee and lime zest.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL GOOGLE MAPS GUEST FEEDBACKS -->
+    <section id="reviews" class="section-padding">
+        <h2 class="section-title">Word on the <span>Bypass Road</span></h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">"Had lunch on the way back from Coimbatore. Food tasted good, served fresh and
+                    hot. Restaurant ambience is next level, they have many huts where families fit inside. Since roofs
+                    are made of coconut leaves, it's not hot inside even in peak summer!"</p>
+                <div class="reviewer-name">Google Reviewer</div>
+                <div class="reviewer-meta">Traveler Group</div>
+            </div>
+            <div class="review-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <p class="review-text">"Undoubtedly one of the best casual open-air spots on L&T Bypass Road. The
+                    outdoor dining experience is perfect for big driving groups. Non-veg varieties here are vast and
+                    nicely spiced."</p>
+                <div class="reviewer-name">Local Food Guide</div>
+                <div class="reviewer-meta">Coimbatore Local</div>
+            </div>
+            <div class="review-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">"Excellent choice for friends and families traveling. The kids' environment is
+                    well maintained with real swings, see-saws, and a sand play area. Restroom convenience and car
+                    parking are highly accessible."</p>
+                <div class="reviewer-name">Family Road-Tripper</div>
+                <div class="reviewer-meta">Weekend Drive</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL LOCATION & CONTACT -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="color: var(--dhaba-orange)">FiveStar Garden</h3>
+                <p>The ultimate multi-cuisine highway relaxation hub for families and travelers traversing across
+                    Coimbatore.</p>
+                <p><strong>Open Daily:</strong> 11:00 AM - 11:30 PM</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact & Orders</h3>
+                <p><i class="fa-solid fa-phone"></i> +91 93810 01234</p>
+                <p><i class="fa-solid fa-envelope"></i> info@fivestarco.in</p>
+                <p><i class="fa-solid fa-clock"></i> Kitchen closes nightly at 11:15 PM</p>
+            </div>
+            <div class="footer-col">
+                <h3>Bypass Location</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 287/3E, Vellalore,<br>L&T Bypass Road,<br>Coimbatore, Tamil
+                    Nadu 641201</p>
+                <a href="https://maps.google.com/?cid=4916146515179555166" target="_blank" class="map-btn"><i
+                        class="fa-solid fa-map-location-dot"></i> Open Live Google Map</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FiveStar Garden L&T Bypass. Created as a modern responsive localized highway dine-out
+                concept.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Responsive Navigation Menu Toggler
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navContainer = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            navContainer.classList.toggle('active');
+            const toggleIcon = menuBtn.querySelector('i');
+            if (toggleIcon.classList.contains('fa-bars')) {
+                toggleIcon.className = "fa-solid fa-xmark";
+            } else {
+                toggleIcon.className = "fa-solid fa-bars";
+            }
+        });
+
+        // Hide navigation menu automatically when link is clicked
+        document.querySelectorAll('.nav-links a').forEach(elem => {
+            elem.addEventListener('click', () => {
+                navContainer.classList.remove('active');
+                menuBtn.querySelector('i').className = "fa-solid fa-bars";
+            });
+        });
+    </script>
+</body>
+
+</html>
